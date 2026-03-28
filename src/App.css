@@ -1,0 +1,286 @@
+/* ========================================
+   KinoScribe App Layout Styles
+   ======================================== */
+
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+}
+
+/* Header */
+.app__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.app__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.app__logo-icon {
+    font-size: 2rem;
+}
+
+.app__logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+}
+
+.app__tagline {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+/* Main content */
+.app__main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(640px, 1.3fr) 500px;
+    gap: var(--spacing-xl);
+    position: relative;
+}
+
+.app__main--dragging {
+    pointer-events: none;
+}
+
+.app__main--dragging>*:not(.app__drop-overlay) {
+    opacity: 0.4;
+    filter: blur(2px);
+    transition: opacity 0.2s, filter 0.2s;
+}
+
+/* Drop overlay */
+.app__drop-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(var(--color-accent-rgb, 139, 92, 246), 0.15);
+    border: 3px dashed var(--color-accent);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    pointer-events: auto;
+    backdrop-filter: blur(4px);
+    animation: dropOverlayFadeIn 0.2s ease-out;
+}
+
+@keyframes dropOverlayFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.app__drop-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.app__drop-icon {
+    font-size: 4rem;
+    animation: dropIconBounce 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes dropIconBounce {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-8px);
+    }
+}
+
+.app__drop-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* Video column */
+.app__video-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Model loading banner */
+.app__model-banner {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-bg-tertiary);
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+.app__model-banner--loading {
+    background: var(--color-bg-tertiary);
+}
+
+.app__model-banner-text {
+    flex: 1;
+}
+
+.app__model-banner-btn {
+    white-space: nowrap;
+}
+
+/* Upload bar */
+.app__upload-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-lg);
+}
+
+.app__file-input {
+    display: none;
+}
+
+.app__upload-btn {
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.app__filename {
+    flex: 1;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.app__actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-left: auto;
+}
+
+/* Status bar */
+.app__status-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+    min-height: 36px;
+}
+
+.app__status {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+    white-space: normal;
+}
+
+.app__status--error {
+    color: var(--color-error);
+}
+
+.app__progress {
+    flex: 1;
+    max-width: 200px;
+}
+
+/* Sidebar */
+.app__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+/* Footer */
+.app__footer {
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-bg-tertiary);
+    text-align: center;
+}
+
+.app__footer p {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.app__footer a {
+    color: var(--color-accent);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .app__main {
+        grid-template-columns: 1fr;
+    }
+
+    .app__sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .app__sidebar>* {
+        flex: 1;
+        min-width: 300px;
+    }
+}
+
+@media (max-width: 640px) {
+    .app {
+        padding: var(--spacing-md);
+    }
+
+    .app__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+    }
+
+    .app__upload-bar {
+        flex-wrap: wrap;
+    }
+
+    .app__actions {
+        width: 100%;
+        margin-left: 0;
+        margin-top: var(--spacing-sm);
+    }
+
+    .app__actions button {
+        flex: 1;
+    }
+}

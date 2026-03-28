@@ -1,0 +1,32 @@
+/* SubtitleOverlay Component Styles */
+
+.subtitle-overlay {
+    pointer-events: none;
+    user-select: none;
+    padding: var(--spacing-md);
+}
+
+.subtitle-overlay__line {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.425em;
+}
+
+.subtitle-overlay__word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Word state animations */
+.subtitle-overlay__word--future {
+    animation: none;
+}
+
+.subtitle-overlay__word--current {
+    animation: karaoke-pop 0.15s ease-out forwards;
+}
+
+.subtitle-overlay__word--past {
+    animation: karaoke-fade 0.2s ease-in forwards;
+}
