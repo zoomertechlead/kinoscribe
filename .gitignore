@@ -142,3 +142,6 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+# ASR benchmark local assets/results
+bench/assets/
+bench/results*/
