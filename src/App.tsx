@@ -310,6 +310,8 @@ export default function App(): React.ReactElement {
                         <Timeline
                             duration={duration}
                             currentTime={currentTime}
+                            isPlaying={isPlaying}
+                            lines={lines}
                             words={words}
                             vadSegments={vadSegments}
                             onSeek={seek}
